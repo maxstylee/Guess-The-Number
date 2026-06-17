@@ -20,8 +20,12 @@ body {
 
 /* ანიმაცია რესეტის ხატულისთვის */
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-spin {
@@ -62,7 +66,9 @@ body {
     box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
     transition: 0.2s;
 
-    &:active { transform: scale(0.98); }
+    &:active {
+      transform: scale(0.98);
+    }
   }
 
   &__number {
@@ -75,7 +81,9 @@ body {
     font-weight: bold;
     border-radius: 16px;
     background: #374151;
-    transition: background 0.3s ease, transform 0.3s ease;
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
   }
 
   /* Reset Number ახალი ღილაკი */
@@ -95,8 +103,10 @@ body {
     gap: 0.5rem;
     transition: 0.2s;
 
-    &:hover { background: #4b5563; }
-    
+    &:hover {
+      background: #4b5563;
+    }
+
     .icon {
       display: inline-block;
     }
@@ -151,7 +161,9 @@ body {
 
   .btn-danger {
     background: #ef4444;
-    &:active { background: #dc2626; }
+    &:active {
+      background: #dc2626;
+    }
   }
 
   &__btn,
@@ -168,14 +180,21 @@ body {
   &__btn {
     background: #22c55e;
     color: white;
-    &:active { background: #16a34a; }
+    &:active {
+      background: #16a34a;
+    }
   }
 
   &__again {
     background: #3b82f6;
     color: white;
     box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
-    &:active { background: #2563eb; }
+    &:active {
+      background: #2563eb;
+    }
+    display: block;
+    width: 100%;
+    margin-inline: auto;
   }
 
   &__stats {
@@ -183,5 +202,13 @@ body {
     justify-content: space-between;
     font-size: 1.1rem;
     padding-inline: 0.5rem;
+  }
+
+  &__tries {
+    font-size: 1.1rem;
+    color: #d1d5db;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 }

@@ -28,9 +28,11 @@
             <span class="icon">🔄</span> Reset Number
         </button>
 
+        <!-- hay cloude  play again button here  -->
+        <button type="button" class="game__again hidden" id="playAgainBtn" onclick="startGame()">Play Again</button>
         <form class="game__form" onsubmit="event.preventDefault(); checkGuess();">
             <input type="text" class="game__input" id="gameInput" placeholder="0" readonly>
-            
+
             <div class="game__keypad">
                 <button type="button" class="btn-num" onclick="appendNumber('1')">1</button>
                 <button type="button" class="btn-num" onclick="appendNumber('2')">2</button>
@@ -48,8 +50,8 @@
         </form>
 
         <div class="game__stats">
-            <p class="game__score">
-                Score: <span id="score">20</span>
+            <p class="game__tries">
+                Tries: <span id="triesLeft">7</span> / <span id="totalTries">7</span>
             </p>
 
             <p class="game__highscore">
@@ -57,12 +59,9 @@
             </p>
         </div>
 
-        <button class="game__again hidden" id="playAgainBtn" type="button" onclick="resetGame()">
-            Play Again
-        </button>
 
     </main>
-    
+
     <script src="./js/script.js"></script>
 
 </body>
