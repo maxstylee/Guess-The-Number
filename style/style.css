@@ -1,4 +1,3 @@
-@charset "UTF-8";
 * {
   padding: 0;
   margin: 0;
@@ -19,7 +18,6 @@ body {
   display: none !important;
 }
 
-/* ანიმაცია რესეტის ხატულისთვის */
 @keyframes spin {
   from {
     transform: rotate(0deg);
@@ -79,9 +77,6 @@ body {
   background: #374151;
   transition: background 0.3s ease, transform 0.3s ease;
 }
-.game {
-  /* Reset Number ახალი ღილაკი */
-}
 .game__reset-btn {
   width: max-content;
   margin-inline: auto;
@@ -105,9 +100,16 @@ body {
   display: inline-block;
 }
 .game__form {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+.game__overlay {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  z-index: 30;
 }
 .game__input {
   width: 100%;
@@ -146,6 +148,10 @@ body {
   transform: scale(0.95);
   background: #4b5563;
 }
+.game .btn-num.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 .game .btn-danger {
   background: #ef4444;
 }
@@ -176,11 +182,23 @@ body {
 .game__again:active {
   background: #2563eb;
 }
+.game__again {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+}
 .game__stats {
   display: flex;
   justify-content: space-between;
   font-size: 1.1rem;
   padding-inline: 0.5rem;
+}
+.game__tries {
+  font-size: 1.1rem;
+  color: #d1d5db;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 /*# sourceMappingURL=style.css.map */

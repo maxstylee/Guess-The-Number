@@ -10,6 +10,24 @@ let tries = 7;
 const totalTries = 7;
 let gameOver = false;
 
+function setNumButtons(enabled) {
+  document.querySelectorAll(".btn-num").forEach((btn) => {
+    btn.disabled = !enabled;
+    if (!enabled) {
+      btn.classList.add("disabled");
+    } else {
+      btn.classList.remove("disabled");
+    }
+  });
+}
+
+function setOverlayVisible(visible) {
+  const overlay = document.getElementById("keypadOverlay");
+  if (!overlay) return;
+  if (visible) overlay.classList.remove("hidden");
+  else overlay.classList.add("hidden");
+}
+
 function startGame() {
   targetNumber = Math.trunc(Math.random() * 99) + 1;
   tries = 7;
@@ -28,6 +46,9 @@ function startGame() {
   if (triesLeftEl) triesLeftEl.textContent = tries;
   if (totalTriesEl) totalTriesEl.textContent = totalTries;
   gameMessage.textContent = "Start guessing...";
+
+  setNumButtons(true);
+  setOverlayVisible(false);
 
   console.log(`თამაში დაიწყო! ჩაფიქრებულია: ${targetNumber}`);
 }
@@ -55,6 +76,9 @@ function resetGame() {
   const totalTriesEl = document.getElementById("totalTries");
   if (triesLeftEl) triesLeftEl.textContent = tries;
   if (totalTriesEl) totalTriesEl.textContent = totalTries;
+
+  setNumButtons(true);
+  setOverlayVisible(false);
 
   console.log(`რიცხვი შეიცვალა! ახალი რიცხვია: ${targetNumber}`);
 }
@@ -85,10 +109,11 @@ function checkGuess() {
     secretNumberBox.style.background = "#22c55e";
     playAgainBtn.classList.remove("hidden");
     gameOver = true;
+    setNumButtons(false);
+    setOverlayVisible(true);
     return;
   }
 
-  // wrong guess
   tries -= 1;
   const triesLeftEl = document.getElementById("triesLeft");
   if (triesLeftEl) triesLeftEl.textContent = tries;
@@ -99,6 +124,8 @@ function checkGuess() {
     secretNumberBox.style.background = "#ef4444";
     playAgainBtn.classList.remove("hidden");
     gameOver = true;
+    setNumButtons(false);
+    setOverlayVisible(true);
     return;
   }
 

@@ -28,10 +28,11 @@
             <span class="icon">🔄</span> Reset Number
         </button>
 
-        <!-- hay cloude  play again button here  -->
         <button type="button" class="game__again hidden" id="playAgainBtn" onclick="startGame()">Play Again</button>
         <form class="game__form" onsubmit="event.preventDefault(); checkGuess();">
             <input type="text" class="game__input" id="gameInput" placeholder="0" readonly>
+
+            <div id="keypadOverlay" class="game__overlay"></div>
 
             <div class="game__keypad">
                 <button type="button" class="btn-num" onclick="appendNumber('1')">1</button>
