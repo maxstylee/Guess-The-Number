@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Number</title>
+    <link rel="stylesheet" href="./style/style.css">
+</head>
+
+<body>
+
+    <main class="game">
+
+        <h1 class="game__title">Guess The Number</h1>
+
+        <p class="game__message">
+            Start guessing...
+        </p>
+
+        <button type="button" class="game__start-btn" id="startBtn" onclick="startGame()">
+            Start Game
+        </button>
+
+        <div class="game__number hidden" id="secretNumberBox">?</div>
+
+        <button type="button" class="game__reset-btn hidden" id="resetBtn" onclick="resetGame()">
+            <span class="icon">🔄</span> Reset Number
+        </button>
+
+        <form class="game__form" onsubmit="event.preventDefault(); checkGuess();">
+            <input type="text" class="game__input" id="gameInput" placeholder="0" readonly>
+            
+            <div class="game__keypad">
+                <button type="button" class="btn-num" onclick="appendNumber('1')">1</button>
+                <button type="button" class="btn-num" onclick="appendNumber('2')">2</button>
+                <button type="button" class="btn-num" onclick="appendNumber('3')">3</button>
+                <button type="button" class="btn-num" onclick="appendNumber('4')">4</button>
+                <button type="button" class="btn-num" onclick="appendNumber('5')">5</button>
+                <button type="button" class="btn-num" onclick="appendNumber('6')">6</button>
+                <button type="button" class="btn-num" onclick="appendNumber('7')">7</button>
+                <button type="button" class="btn-num" onclick="appendNumber('8')">8</button>
+                <button type="button" class="btn-num" onclick="appendNumber('9')">9</button>
+                <button type="button" class="btn-num btn-danger" onclick="deleteNumber()">⌫</button>
+                <button type="button" class="btn-num" onclick="appendNumber('0')">0</button>
+                <button type="submit" class="game__btn">Check</button>
+            </div>
+        </form>
+
+        <div class="game__stats">
+            <p class="game__score">
+                Score: <span id="score">20</span>
+            </p>
+
+            <p class="game__highscore">
+                Highscore: <span id="highscore">0</span>
+            </p>
+        </div>
+
+        <button class="game__again hidden" id="playAgainBtn" type="button" onclick="resetGame()">
+            Play Again
+        </button>
+
+    </main>
+    
+    <script src="./js/script.js"></script>
+
+</body>
+
+</html>

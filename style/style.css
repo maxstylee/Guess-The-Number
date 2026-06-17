@@ -1,0 +1,186 @@
+@charset "UTF-8";
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #111827;
+  color: #fff;
+  padding: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ანიმაცია რესეტის ხატულისთვის */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin {
+  animation: spin 0.5s ease-in-out;
+}
+
+.game {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: #1f2937;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.game__title {
+  text-align: center;
+  font-size: 1.8rem;
+}
+.game__message {
+  text-align: center;
+  color: #d1d5db;
+  font-size: 1rem;
+}
+.game__start-btn {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  transition: 0.2s;
+}
+.game__start-btn:active {
+  transform: scale(0.98);
+}
+.game__number {
+  width: 100px;
+  height: 100px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+  font-weight: bold;
+  border-radius: 16px;
+  background: #374151;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.game {
+  /* Reset Number ახალი ღილაკი */
+}
+.game__reset-btn {
+  width: max-content;
+  margin-inline: auto;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #374151;
+  color: #f3f4f6;
+  border: 1px solid #4b5563;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: 0.2s;
+}
+.game__reset-btn:hover {
+  background: #4b5563;
+}
+.game__reset-btn .icon {
+  display: inline-block;
+}
+.game__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.game__input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #374151;
+  border-radius: 12px;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  outline: none;
+  background: #111827;
+  color: #22c55e;
+  letter-spacing: 2px;
+}
+.game__keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+}
+.game .btn-num {
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: #374151;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.game .btn-num:active {
+  transform: scale(0.95);
+  background: #4b5563;
+}
+.game .btn-danger {
+  background: #ef4444;
+}
+.game .btn-danger:active {
+  background: #dc2626;
+}
+.game__btn, .game__again {
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: 0.2s;
+}
+.game__btn {
+  background: #22c55e;
+  color: white;
+}
+.game__btn:active {
+  background: #16a34a;
+}
+.game__again {
+  background: #3b82f6;
+  color: white;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+.game__again:active {
+  background: #2563eb;
+}
+.game__stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  padding-inline: 0.5rem;
+}
+
+/*# sourceMappingURL=style.css.map */
