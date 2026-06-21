@@ -50,7 +50,7 @@ function startGame() {
   setNumButtons(true);
   setOverlayVisible(false);
 
-  console.log(`თამაში დაიწყო! ჩაფიქრებულია: ${targetNumber}`);
+  // console.log(`თამაში დაიწყო! ჩაფიქრებულია: ${targetNumber}`);
 }
 
 function resetGame() {
@@ -80,7 +80,7 @@ function resetGame() {
   setNumButtons(true);
   setOverlayVisible(false);
 
-  console.log(`რიცხვი შეიცვალა! ახალი რიცხვია: ${targetNumber}`);
+  // console.log(`რიცხვი შეიცვალა! ახალი რიცხვია: ${targetNumber}`);
 }
 
 function appendNumber(num) {
